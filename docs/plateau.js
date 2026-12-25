@@ -31,9 +31,9 @@ function gagnants(){const l=[...(S.elus||S.J.flatMap(p=>Array(p.elu||0).fill(p.i
 // Le plateau de jeu : ce qui serait posé sur la table, et rien d'autre
 function plateau(ap){const cours=S.t>1&&['draft','budget','arbitrage'].includes(S.attente.type),num=cours?S.t-2:S.t-1,e=EVENEMENTS[S.ev[num]],b=enBilan()&&S.bil.mer?S.bil:null,I=b?b.I:S.I;
   const ind=i=>i in I?vueInd(i,I[i],S.J.flatMap(p=>[(b?b.mer[p.i]:p.mer).includes(i)?[p.parti,1]:0,(b?b.fau[p.i]:p.fau).includes(i)?[p.parti,0]:0]).filter(Boolean)):'';
-  return`<div class="plateau"><div class="cote g">${pisteLeg(S.t,gagnants())}<div class="annonce"><h3>${e?cours?'Crise à résoudre':'Prochaine crise':'Crises'}</h3>${e?`<div data-crise="${S.ev[num]}">${vueCrise(e)}</div>`:'<p class="vide">Plus de crise à venir : c’est la dernière législature.</p>'}${dosCrise(EVENEMENTS.length-Math.min(S.ev.length,num+1))}</div>${ind('cl')&&ind('cl')+'<p class="pt">Baisse de 1 chaque fois que la Croissance monte.</p>'}</div>
+  return`<div class="plateau"><div class="cote g">${pisteLeg(S.t,gagnants())}<div class="annonce"><h3>${e?cours?'Crise à résoudre':'Prochaine crise':'Crises'}</h3>${e?`<div data-crise="${S.ev[num]}">${vueCrise(e)}</div>`:'<p class="vide">Plus de crise à venir : c’est la dernière législature.</p>'}${dosCrise(EVENEMENTS.length-Math.min(S.ev.length,num+1))}</div></div>
   <div class="roule">${central(ap)}</div>
-  <div class="cote d"><h3>L’état du pays</h3>${ind('cr')}${ind('co')}${ind('de')}${ind('inf')}</div>
+  <div class="cote d"><h3>L’état du pays</h3>${ind('cr')}${ind('co')}${ind('de')}${ind('inf')}${ind('cl')&&ind('cl')+'<p class="pt">Baisse de 1 chaque fois que la Croissance monte.</p>'}</div>
   <div class="bas-p"><h3>Place publique : les électeurs</h3>${placePublique(enBilan()?S.bil.gr:groupes(S),S.J.map(p=>p.parti),S.climat)}</div></div>`}
 // Repères propres à la version en ligne, hors du plateau
 function reperes(ap){const q=S.attente,ou={draft:0,budget:0,arbitrage:0,action:1,bilan:2,fin:3}[q.type]+(q.type==='bilan'&&etapes().slice(0,etape).some(e=>e.el)?1:0),n=Math.min(ACTIONS,Math.floor(S.k/S.n)+1);

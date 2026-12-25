@@ -4,7 +4,7 @@ let choix=null,S=null,passe=[],vu=null,vitesse=700,minuteur=null,conf={n:3,clima
 const nom=j=>j==null?'':S.J[j].nom;
 
 function accueil(){
-  $('#accueil').innerHTML=`<h1>Après nous le déluge</h1><p>Un pays, de 2 à 5 partis, 4 législatures. Réformez, promettez, gouvernez, et tâchez que la facture arrive chez quelqu'un d'autre.</p>
+  $('#accueil').innerHTML=`<h1>No Alternative</h1><p>Un pays, de 2 à 5 partis, 4 législatures. Réformez, promettez, gouvernez, et tâchez que la facture arrive chez quelqu'un d'autre.</p>
   <label>Nombre de partis <select id="c-n">${[2,3,4,5].map(n=>`<option ${n===conf.n?'selected':''}>${n}</option>`).join('')}</select></label>
   <div class="sieges">${conf.s.slice(0,conf.n).map((s,i)=>`<div class="siege"><b>Siège ${i+1}</b><select id="c-r${i}" aria-label="Qui joue le siège ${i+1}"><option value="0">Humain</option><option value="2" ${+s.r===2?'selected':''}>Robot facile</option><option value="3" ${+s.r===3?'selected':''}>Robot moyen</option><option value="1" ${+s.r===1?'selected':''}>Robot difficile</option></select><select id="c-p${i}" aria-label="Parti du siège ${i+1}"><option value="">Parti au hasard</option>${PARTIS.map((p,k)=>k<5||conf.climat?`<option value="${k}" ${s.p===''+k?'selected':''} ${conf.s.slice(0,conf.n).some((o,q)=>q!==i&&o.p===''+k)?'disabled':''}>${p[0]} (${p[1].split(' (')[0]})</option>`:'').join('')}</select></div>`).join('')}</div>
   <p><label><input type="checkbox" id="c-c" ${conf.climat?'checked':''}> Module climat (déconseillé pour la première partie)</label></p>

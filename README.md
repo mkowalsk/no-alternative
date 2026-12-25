@@ -1,9 +1,9 @@
-# Après nous le déluge
+# No Alternative
 
 Jeu de plateau politique et satirique, 2 à 5 partis, jouable dans le navigateur sur un seul écran partagé,
 entre amis ou contre des robots (trois niveaux).
 
-**Jouer en ligne : https://mkowalsk.github.io/deluge/** · [Règles en PDF](https://mkowalsk.github.io/deluge/regles.pdf)
+**Jouer en ligne : https://mkowalsk.github.io/no-alternative/** · [Règles en PDF](https://mkowalsk.github.io/no-alternative/regles.pdf)
 
 Tous les partis agissent sur le même pays : croissance, cohésion, dette, inflation (et climat, en option).
 En quatre législatures, on se répartit les cartes, on fait passer ses réformes, on gagne des élections, on gouverne, et on répond de ses fautes.

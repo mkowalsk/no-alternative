@@ -1,0 +1,7 @@
+// Un spécialiste par courant contre des robots difficiles. node special.js n climat(0/1) N graine courant  (à lancer dans une copie pour essayer d'autres cartes)
+const M=require('./docs/moteur.js');Object.assign(globalThis,require('./docs/cartes.js'));const [,,a,cl,b,g0,spec]=process.argv,n=+a,N=+b;
+const B={voix:.35,cr:.18,mer:.6,svc:1.7,inc:.4,gout:0};let w=0,d=0,el=0,vx=0;const s={merites:0,fautes:0,services:0,promesses:0,chantiers:0,revenu:0},T={jouees:0,propre:0,reste:0,pts:0};
+for(let g=0;g<N;g++){const j=g%n,S=M.nouvelle({climat:!!+cl,sieges:Array.from({length:n},()=>({robot:true})),seed:g*7919+ +g0*1e6});S.J.forEach(p=>{p.biais=p.i===j?{...B,gout:1,g:spec}:B;p.gout=p.i===j?spec:p.gout});
+ while(S.attente.type!=='fin'){const t=S.attente;S.log.length=0;let a={};if(t.type!=='bilan'){a=M.robot(S);if(t.j===j&&a.type==='joue'){T.jouees++;if(CARTES[a.c].c===spec)T.propre++}}else{const x=S.bil.J[j];for(const k in s)s[k]+=x[k]||0;vx+=S.bil.V?.[j]??0}M.appliquer(S,a)}
+ const p=S.J[j],m=Math.max(...S.J.map(p=>p.pts)),W=S.J.filter(p=>p.pts===m).length;if(p.pts===m)w+=n/W;T.pts+=p.pts;T.reste+=p.cr;d+=p.pts-S.J.filter(x=>x!==p).reduce((a,x)=>a+x.pts,0)/(n-1)}
+const f=x=>(x/N).toFixed(1);console.log(`${n}j${+cl?' climat':''} ${spec} ${(w/N).toFixed(2)} écart ${f(d)}`+(process.env.DET?` pts ${f(T.pts)} | jouées ${f(T.jouees)} dont ${f(T.propre)} propres ; crédits finaux ${f(T.reste)} ; voix ${f(vx)} ; ${Object.entries(s).map(([k,x])=>k+' '+f(x)).join(', ')}`:''))
